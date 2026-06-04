@@ -115,18 +115,16 @@
     .crm-table tr.crm-row:hover td { filter: brightness(0.97); }
 
     /* 행 유형별 색상 (왼쪽 컬러바 + 은은한 배경 틴트) */
-    .crm-row.row-유학원       td:first-child { border-left-color: #4299e1; }
-    .crm-row.row-유학원       td { background: #f0f7ff; }
-    .crm-row.row-국제결혼회사 td:first-child { border-left-color: #ed64a6; }
-    .crm-row.row-국제결혼회사 td { background: #fff5f9; }
-    .crm-row.row-국제결혼신랑 td:first-child { border-left-color: #ed8936; }
-    .crm-row.row-국제결혼신랑 td { background: #fffaf2; }
-    .crm-row.row-개인학생     td:first-child { border-left-color: #48bb78; }
-    .crm-row.row-개인학생     td { background: #f3fbf6; }
-    .crm-row.row-기관         td:first-child { border-left-color: #9f7aea; }
-    .crm-row.row-기관         td { background: #faf5ff; }
-    .crm-row.row-기타         td:first-child { border-left-color: #a0aec0; }
-    .crm-row.row-기타         td { background: #fafbfc; }
+    .crm-row.row-인쇄소     td:first-child { border-left-color: #ed8936; }
+    .crm-row.row-인쇄소     td { background: #fffaf2; }
+    .crm-row.row-기관       td:first-child { border-left-color: #9f7aea; }
+    .crm-row.row-기관       td { background: #faf5ff; }
+    .crm-row.row-해외언론   td:first-child { border-left-color: #4299e1; }
+    .crm-row.row-해외언론   td { background: #f0f7ff; }
+    .crm-row.row-세무행정   td:first-child { border-left-color: #48bb78; }
+    .crm-row.row-세무행정   td { background: #f3fbf6; }
+    .crm-row.row-기타       td:first-child { border-left-color: #a0aec0; }
+    .crm-row.row-기타       td { background: #fafbfc; }
 
     .crm-id { font-size: 0.78rem; color: #a0aec0; font-weight: 600; }
     .crm-name { font-weight: 700; color: #2d3748; }
@@ -135,12 +133,11 @@
       border-radius: 99px; padding: 3px 10px;
       display: inline-block;
     }
-    .type-유학원       { background: #bee3f8; color: #2b6cb0; }
-    .type-국제결혼회사  { background: #fed7e2; color: #97266d; }
-    .type-국제결혼신랑  { background: #feebc8; color: #c05621; }
-    .type-개인학생     { background: #c6f6d5; color: #276749; }
-    .type-기관         { background: #e9d8fd; color: #553c9a; }
-    .type-기타         { background: #edf2f7; color: #4a5568; }
+    .type-인쇄소     { background: #feebc8; color: #c05621; }
+    .type-기관       { background: #e9d8fd; color: #553c9a; }
+    .type-해외언론   { background: #bee3f8; color: #2b6cb0; }
+    .type-세무행정   { background: #c6f6d5; color: #276749; }
+    .type-기타       { background: #edf2f7; color: #4a5568; }
 
     /* CRM 상세 모달 */
     .crm-modal-row {
@@ -296,7 +293,7 @@
     .tc-행정       { color: #2b6cb0; background: #bee3f8; }
     .tc-디자인     { color: #97266d; background: #fed7e2; }
     .tc-기자       { color: #c05621; background: #feebc8; }
-    .tc-편집장직접 { color: #3c366b; background: #e0e7ff; }
+    .tc-편집장 { color: #3c366b; background: #e0e7ff; }
 
     /* 새로고침 버튼 */
     .refresh-btn {
@@ -507,7 +504,7 @@
   }
 
   // ── CRM 데이터 ───────────────────────────────────────────────
-  const CRM_TYPES = ["유학원", "국제결혼회사", "국제결혼신랑", "개인학생", "기관", "기타"];
+  const CRM_TYPES = ["인쇄소", "기관", "해외언론", "세무행정", "기타"];
   let crmCustomers = [];
   let crmFilter = "전체";
   let crmLoaded = false;
@@ -572,11 +569,10 @@
 
   // 자유 입력값을 표준 카테고리로 매핑
   const TYPE_ALIASES = {
-    "유학원": "유학원", "B2B": "유학원",
-    "국제결혼회사": "국제결혼회사", "국결회사": "국제결혼회사",
-    "국제결혼신랑": "국제결혼신랑", "신랑": "국제결혼신랑",
-    "개인학생": "개인학생", "개인": "개인학생", "학생": "개인학생",
-    "기관": "기관", "공장": "기관", "회사": "기관", "학교": "기관",
+    "인쇄소": "인쇄소", "인쇄": "인쇄소",
+    "기관": "기관", "단체": "기관", "협회": "기관",
+    "해외언론": "해외언론", "언론": "해외언론", "매체": "해외언론",
+    "세무/행정": "세무행정", "세무행정": "세무행정", "세무": "세무행정", "행정": "세무행정", "회계": "세무행정",
     "기타": "기타",
   };
   function normalizeType(t) {
@@ -663,9 +659,9 @@
     "행정":       "#4299e1",
     "디자인":     "#ed64a6",
     "기자":       "#ed8936",
-    "편집장직접": "#667eea",
+    "편집장": "#667eea",
   };
-  const TEAM_ORDER = ["행정","디자인","기자","편집장직접"];
+  const TEAM_ORDER = ["행정","디자인","기자","편집장"];
   const PRIORITY_LABEL = { "상": "🔴 중요!", "중": "🟡 보통", "하": "🟢 천천히" };
 
   let allTasks = [];
