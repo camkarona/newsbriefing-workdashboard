@@ -115,14 +115,14 @@
     .crm-table tr.crm-row:hover td { filter: brightness(0.97); }
 
     /* 행 유형별 색상 (왼쪽 컬러바 + 은은한 배경 틴트) */
+    .crm-row.row-광고주     td:first-child { border-left-color: #ed64a6; }
+    .crm-row.row-광고주     td { background: #fff5f9; }
+    .crm-row.row-한인기관   td:first-child { border-left-color: #4299e1; }
+    .crm-row.row-한인기관   td { background: #f0f7ff; }
+    .crm-row.row-대외협력   td:first-child { border-left-color: #48bb78; }
+    .crm-row.row-대외협력   td { background: #f3fbf6; }
     .crm-row.row-인쇄소     td:first-child { border-left-color: #ed8936; }
     .crm-row.row-인쇄소     td { background: #fffaf2; }
-    .crm-row.row-기관       td:first-child { border-left-color: #9f7aea; }
-    .crm-row.row-기관       td { background: #faf5ff; }
-    .crm-row.row-해외언론   td:first-child { border-left-color: #4299e1; }
-    .crm-row.row-해외언론   td { background: #f0f7ff; }
-    .crm-row.row-세무행정   td:first-child { border-left-color: #48bb78; }
-    .crm-row.row-세무행정   td { background: #f3fbf6; }
     .crm-row.row-기타       td:first-child { border-left-color: #a0aec0; }
     .crm-row.row-기타       td { background: #fafbfc; }
 
@@ -133,10 +133,10 @@
       border-radius: 99px; padding: 3px 10px;
       display: inline-block;
     }
+    .type-광고주     { background: #fed7e2; color: #97266d; }
+    .type-한인기관   { background: #bee3f8; color: #2b6cb0; }
+    .type-대외협력   { background: #c6f6d5; color: #276749; }
     .type-인쇄소     { background: #feebc8; color: #c05621; }
-    .type-기관       { background: #e9d8fd; color: #553c9a; }
-    .type-해외언론   { background: #bee3f8; color: #2b6cb0; }
-    .type-세무행정   { background: #c6f6d5; color: #276749; }
     .type-기타       { background: #edf2f7; color: #4a5568; }
 
     /* CRM 상세 모달 */
@@ -504,7 +504,7 @@
   }
 
   // ── CRM 데이터 ───────────────────────────────────────────────
-  const CRM_TYPES = ["인쇄소", "기관", "해외언론", "세무행정", "기타"];
+  const CRM_TYPES = ["광고주", "한인기관", "대외협력", "인쇄소", "기타"];
   let crmCustomers = [];
   let crmFilter = "전체";
   let crmLoaded = false;
@@ -569,10 +569,10 @@
 
   // 자유 입력값을 표준 카테고리로 매핑
   const TYPE_ALIASES = {
+    "광고주": "광고주", "광고": "광고주", "스폰서": "광고주",
+    "한인기관": "한인기관", "한인": "한인기관", "한인회": "한인기관", "교민": "한인기관",
+    "대외협력": "대외협력", "협력": "대외협력", "파트너": "대외협력", "MOU": "대외협력",
     "인쇄소": "인쇄소", "인쇄": "인쇄소",
-    "기관": "기관", "단체": "기관", "협회": "기관",
-    "해외언론": "해외언론", "언론": "해외언론", "매체": "해외언론",
-    "세무/행정": "세무행정", "세무행정": "세무행정", "세무": "세무행정", "행정": "세무행정", "회계": "세무행정",
     "기타": "기타",
   };
   function normalizeType(t) {
